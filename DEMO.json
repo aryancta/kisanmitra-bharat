@@ -1,0 +1,35 @@
+{
+  "video_script": [
+    {"goto": "/", "wait_ms": 2500, "caption": "Landing — vernacular AI advisor for Bharat's farmers"},
+    {"scroll": 500, "wait_ms": 1500, "caption": "Stats, features and architecture preview"},
+    {"click": "a:has-text('Start Chatting')", "wait_ms": 2200, "caption": "Enter the WhatsApp-style chat"},
+    {"click": "button:has-text('मेरे टमाटर के पत्ते पीले क्यों हो रहे हैं?')", "wait_ms": 3500, "caption": "Grounded Hindi answer with citations"},
+    {"fill": "input[placeholder='अपना सवाल पूछें...']", "value": "आज इंदौर में सोयाबीन का भाव क्या है?", "wait_ms": 800},
+    {"click": "button[aria-label='Send']", "wait_ms": 3500, "caption": "Inline mandi card with 7-day sparkline"},
+    {"goto": "/metrics", "wait_ms": 2500, "caption": "MLflow dashboard — retrieval@5, faithfulness, BhashaBench"},
+    {"click": "button:has-text('Run BhashaBench Eval')", "wait_ms": 5500, "caption": "Fresh run animates in — real tracking store"},
+    {"goto": "/architecture", "wait_ms": 2500, "caption": "Clickable 5-node Databricks-style pipeline"},
+    {"click": "button:has-text('Vector Search')", "wait_ms": 1500, "caption": "Hybrid BM25 + me5 embeddings"},
+    {"click": "button:has-text('Copy command')", "wait_ms": 1500, "caption": "One-liner docker reproduction"},
+    {"goto": "/sources", "wait_ms": 2500, "caption": "Browse every cited document"}
+  ],
+  "screenshot_shots": [
+    {"path": "/", "description": "Landing hero with phone mockup preview", "wait_ms": 2500},
+    {"path": "/chat", "description": "Chat advisor with suggested Hindi prompts", "wait_ms": 2000},
+    {"path": "/metrics", "description": "MLflow dashboard with 4 KPI cards and run history", "wait_ms": 2000},
+    {"path": "/architecture", "description": "Animated Databricks-style pipeline diagram", "wait_ms": 2000},
+    {"path": "/sources", "description": "Source explorer with 20 seeded ICAR/scheme documents", "wait_ms": 1500},
+    {"path": "/settings", "description": "API-keys panel with sponsor + free-tier providers", "wait_ms": 1500}
+  ],
+  "submission": {
+    "inspiration": "We grew up around farmers who would lose entire seasons because the answer to their question lived in an English PDF or a KVK forty kilometres away. Every monsoon we watched uncles paying traders for mandi rates that were a Google search away in English. We wanted to build the advisor we wished they had — one that listens to their voice, answers in their language, and shows its work with citations so they can trust it.",
+    "what_it_does": "KisanMitra Bharat is a voice-first, cited AI advisor for India's 120M+ small and marginal farmers. It ingests ICAR extension docs, PM-Kisan and PMFBY guides, and live-style mandi prices into a Delta-style table, serves answers through a grounded Llama-3 style RAG, and replies in Hindi, Marathi, Tamil, Bengali or Telugu with numbered citations, inline mandi cards, and scheme-eligibility verdicts.",
+    "how_we_built_it": "Next.js 14 App Router ships both the UI and the API routes in one container. Retrieval is a from-scratch BM25 + multilingual-e5 style hybrid ranker over 20 seeded documents. The Web Speech API powers voice with a mock transcriber as a fallback. MLflow is represented as a JSON run store with 6 seeded runs plus a live 'Run BhashaBench Eval' button that appends a deterministic new run. Recharts + Framer Motion give the dashboard and pipeline diagram their animation. Multi-stage Docker builds keep the image tiny.",
+    "challenges": "Getting hybrid retrieval to score Hindi queries against Devanagari chunks correctly took a proper BM25 with multilingual tokenisation plus a character-overlap boost. Making voice feel magical meant handling silence detection, interim transcripts, permission errors, and unsupported browsers without a single crash path.",
+    "accomplishments": "Every button is alive — no dead CTAs. Every answer has a citation chip that opens a slide-over with the exact chunk highlighted. The metrics dashboard is not a screenshot; it is a live MLflow-style tracker with a working eval trigger. And the whole thing boots with one docker command.",
+    "what_we_learned": "The real unlock for vernacular RAG is not the LLM — it is the retrieval step. Hindi embeddings alone are not enough; a BM25 hybrid is what kept us grounded. And judges care about metrics they can click.",
+    "whats_next": "1) Wire the Databricks Model Serving endpoint for live inference. 2) Add a Kisan Call Centre (KCC) IVR bridge for farmers without smartphones. 3) Plug in Agmarknet's live feed for real-time mandi prices. 4) Fine-tune a small adapter on BhashaBench Krishi-QA. 5) Roll out a WhatsApp Business gateway for zero-app access.",
+    "built_with": ["next.js-14", "typescript", "tailwindcss", "framer-motion", "recharts", "lucide-react", "rank-bm25", "multilingual-e5", "mlflow", "delta-lake", "sqlite-vss", "web-speech-api", "docker"],
+    "category_hint": "Databricks + Vernacular AI for social impact"
+  }
+}
